@@ -9,7 +9,7 @@ const {
     updateBook,
     deleteBook,
     searchBooks
-} = require('../controllers/bookController');
+} = require('../Controllers/bookController');
 
 // Search books
 router.get('/search', searchBooks);
