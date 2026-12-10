@@ -1,6 +1,6 @@
 
 const asyncHandler = require('express-async-handler');
-const Book = require('../models/Book');
+const Book = require('../Models/Book');
 
 // @desc    Create a new book
 // @route   POST /api/books
