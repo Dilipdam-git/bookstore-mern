@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api';
+// import axios from 'axios';
 import { Table, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 function BookList() {
@@ -11,7 +12,7 @@ function BookList() {
 
     // Fetch all books
     useEffect(() => {
-    axios.get('http://localhost:5000/api/books')
+    API.get('/api/books')
         .then(response => {
             setBooks(response.data);
             setLoading(false);
@@ -22,20 +23,21 @@ function BookList() {
         });
 }, []);
 const handleSearch = () => {
-    axios.get(`http://localhost:5000/api/books/search?query=${search}`)
+    API.get(`/api/books/search?query=${encodeURIComponent(search)}`)
         .then(response => setBooks(response.data))
         .catch(error => console.log(error));
 };
+
 const handleReset = () => {
     setSearch('');
 
-    axios.get('http://localhost:5000/api/books')
+    API.get('/api/books')
         .then(response => setBooks(response.data))
         .catch(error => console.log(error));
 };
     // Delete a book
     const handleDelete = (id) => {
-        axios.delete(`http://localhost:5000/api/books/${id}`)
+        API.delete(`/api/books/${id}`)
             .then(() => {
                 setBooks(prevBooks =>
                     prevBooks.filter(book => book._id !== id)
